@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ملف الإنجاز الرقمي الفاخر</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;500;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-gold: #d4af37;
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            font-family: 'Tajawal', sans-serif;
+            background: #020617;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        /* شاشة الترحيب */
+        #welcome-screen {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at center, #1e293b, #020617);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            transition: opacity 1s ease, visibility 1s;
+        }
+
+        .welcome-content {
+            text-align: center;
+            animation: fadeIn 2s ease;
+        }
+
+        .welcome-content h1 {
+            font-size: 4rem;
+            color: var(--primary-gold);
+            margin-bottom: 20px;
+            text-shadow: 0 0 30px rgba(212, 175, 55, 0.4);
+        }
+
+        .btn-start {
+            padding: 15px 40px;
+            font-size: 1.5rem;
+            font-family: 'Tajawal';
+            background: transparent;
+            color: white;
+            border: 2px solid var(--primary-gold);
+            border-radius: 50px;
+            cursor: pointer;
+            transition: 0.4s;
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.2);
+        }
+
+        .btn-start:hover {
+            background: var(--primary-gold);
+            color: black;
+            box-shadow: 0 0 30px var(--primary-gold);
+            transform: scale(1.1);
+        }
+
+        /* الخلفية المتحركة للمشروع */
+        .stars-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: transparent url('https://s3-us-west-2.amazonaws.com/s.cdpn.io/123163/stars.png') repeat;
+            z-index: -1;
+            opacity: 0.3;
+            animation: moveStars 200s linear infinite;
+        }
+
+        @keyframes moveStars {
+            from { background-position: 0 0; }
+            to { background-position: 10000px 5000px; }
+        }
+
+        /* تنسيق المحتوى الرئيسي */
+        #main-content {
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 1.5s ease;
+            padding: 40px 20px;
+        }
+
+        header { text-align: center; padding: 40px 0; }
+        
+        .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 25px;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+            transition: 0.4s;
+        }
+
+        .card:hover { transform: translateY(-10px); border-color: var(--primary-gold); }
+
+        .counter {
+            position: absolute;
+            top: -15px; left: 50%; transform: translateX(-50%);
+            background: var(--primary-gold); color: black;
+            padding: 5px 20px; border-radius: 20px; font-weight: bold;
+        }
+
+        .upload-zone {
+            margin: 20px 0; border: 2px dashed var(--glass-border);
+            padding: 30px; border-radius: 15px; cursor: pointer;
+        }
+
+        .preview-grid {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
+            gap: 10px; margin-top: 15px;
+        }
+
+        .preview-item { width: 60px; height: 60px; border-radius: 8px; overflow: hidden; border: 1px solid var(--primary-gold); }
+        .preview-item img { width: 100%; height: 100%; object-fit: cover; }
+
+        .btn-download {
+            width: 100%; padding: 10px; border: 1px solid var(--primary-gold);
+            background: transparent; color: var(--primary-gold); border-radius: 10px;
+            cursor: pointer; display: none; font-family: 'Tajawal';
+        }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        input[type="file"] { display: none; }
+    </style>
+</head>
+<body>
+
+    <div id="welcome-screen">
+        <div class="welcome-content">
+            <h1>مرحباً بك</h1>
+            <p style="font-size: 1.5rem; margin-bottom: 30px;">في ملف الإنجاز الرقمي الخاص بي</p>
+            <button class="btn-start" onclick="startApp()">ابدأ الرحلة</button>
+        </div>
+    </div>
+
+    <div id="main-content">
+        <div class="stars-bg"></div>
+        <header>
+            <h1 style="font-size: 3rem; color: var(--primary-gold);">💎 لوحة الإنجازات</h1>
+            <p>منصة توثيق الواجبات، الاختبارات، والجوائز</p>
+        </header>
+
+        <div class="container">
+            <div class="card">
+                <div id="c-hw" class="counter">0 ملفات</div>
+                <h2>📝 الواجبات</h2>
+                <div class="upload-zone" onclick="document.getElementById('i-hw').click()">
+                    <p>أرفق واجباتك هنا</p>
+                    <input type="file" id="i-hw" multiple onchange="handleFiles(this, 'p-hw', 'c-hw', 'b-hw')">
+                </div>
+                <div id="p-hw" class="preview-grid"></div>
+                <button id="b-hw" class="btn-download">تحميل الكل</button>
+            </div>
+
+            <div class="card">
+                <div id="c-ex" class="counter">0 ملفات</div>
+                <h2>📊 الاختبارات</h2>
+                <div class="upload-zone" onclick="document.getElementById('i-ex').click()">
+                    <p>أرفق نتائجك هنا</p>
+                    <input type="file" id="i-ex" multiple onchange="handleFiles(this, 'p-ex', 'c-ex', 'b-ex')">
+                </div>
+                <div id="p-ex" class="preview-grid"></div>
+                <button id="b-ex" class="btn-download">تحميل الكل</button>
+            </div>
+
+            <div class="card">
+                <div id="c-aw" class="counter">0 ملفات</div>
+                <h2>🏆 الجوائز</h2>
+                <div class="upload-zone" onclick="document.getElementById('i-aw').click()">
+                    <p>أرفق شهاداتك هنا</p>
+                    <input type="file" id="i-aw" multiple onchange="handleFiles(this, 'p-aw', 'c-aw', 'b-aw')">
+                </div>
+                <div id="p-aw" class="preview-grid"></div>
+                <button id="b-aw" class="btn-download">تحميل الكل</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // دالة الدخول للمشروع
+        function startApp() {
+            const welcome = document.getElementById('welcome-screen');
+            const main = document.getElementById('main-content');
+            
+            welcome.style.opacity = '0';
+            setTimeout(() => {
+                welcome.style.visibility = 'hidden';
+                main.style.visibility = 'visible';
+                main.style.opacity = '1';
+            }, 1000);
+        }
+
+        const counts = { 'c-hw': 0, 'c-ex': 0, 'c-aw': 0 };
+
+        function handleFiles(input, gridId, countId, btnId) {
+            const grid = document.getElementById(gridId);
+            const counter = document.getElementById(countId);
+            const btn = document.getElementById(btnId);
+
+            if (input.files.length > 0) {
+                btn.style.display = 'block';
+                Array.from(input.files).forEach(file => {
+                    counts[countId]++;
+                    counter.innerText = `${counts[countId]} ملفات`;
+
+                    const item = document.createElement('div');
+                    item.className = 'preview-item';
+
+                    if (file.type.startsWith('image/')) {
+                        const reader = new FileReader();
+                        reader.onload = e => item.innerHTML = `<img src="${e.target.result}">`;
+                        reader.readAsDataURL(file);
+                    } else {
+                        item.innerHTML = `<div style="padding:10px; font-size:10px; color:goldenrod">📄 DOC</div>`;
+                    }
+                    grid.appendChild(item);
+                });
+            }
+        }
+    </script>
+</body>
+</html>
